@@ -27,7 +27,7 @@ Everything runs on your device. No file and no text is uploaded.
 | Pictures | jpg, png, webp and others | text by OCR, also from phone photos with shadows or tilt |
 | Others | epub, html, txt, srt, zip | the text without the clutter |
 
-The page needs a browser from 2023 or later. It was tried on Chrome 109, on current Chrome and on WebKit, the engine of Safari. GitHub checks it in the engines of Chrome, Firefox and Safari with every change.
+The page needs a browser from 2023 or later. It was tried on Chrome 109, on current Chrome, on Firefox and on WebKit, the engine of Safari; the command line was tried on Windows and Linux. GitHub repeats these checks with every change.
 
 ## What it saves
 
