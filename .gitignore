@@ -1,0 +1,12 @@
+node_modules/
+.DS_Store
+*.log
+tools/train/pages/
+tools/train/out/
+tools/train/td/
+tools/train/fonts/
+tools/train/sentences/
+tools/train/*.list
+!tools/train/fonts.list
+tools/train/*.lstm
+tools/train/*.traineddata

@@ -1,0 +1,7 @@
+vendor/** linguist-vendored
+*.traineddata binary
+*.bcmap binary
+*.pfb binary
+*.mjs text eol=lf
+*.js text eol=lf
+*.sh text eol=lf

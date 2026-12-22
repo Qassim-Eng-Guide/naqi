@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>نقي</title>
+<meta name="claude:search" content="Arabic-first tool that turns PDF, Word, PowerPoint, Excel, scanned pages and photos into clean text for AI assistants, inside the browser with no upload. Pick files, copy or save the text, or ask a question and copy only the passages that answer it, with page numbers. Black on white with one vermilion field. Also called: PDF to Markdown, Arabic OCR, document reader.">
+<meta name="description" content="حوّل ملفات PDF ووورد وبوربوينت وإكسل والصور إلى نص عربي نظيف للذكاء الاصطناعي، داخل جهازك وبدون رفع.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' blob: data:; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; form-action 'none'; base-uri 'none'">
+<link rel="icon" href="web/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="web/style.css">
+</head>
+<body>
+<section class="pick" id="pick">
+  <header><b class="name">نقي</b><a id="code" hidden>الشيفرة على GitHub</a></header>
+  <div class="offer">
+    <h1>حوّل ملفاتك إلى نص نظيف</h1>
+    <p>تنسخه لأي ذكاء اصطناعي، أو تسأل فيختار لك المقاطع التي فيها الجواب فقط. القراءة داخل جهازك ولا يُرفع شيء.</p>
+    <label class="main" for="files">اختر الملفات</label>
+    <input type="file" id="files" multiple accept=".pdf,.docx,.docm,.dotx,.doc,.pptx,.pptm,.ppsx,.ppt,.pps,.xlsx,.xlsm,.xls,.csv,.tsv,.odt,.ods,.odp,.rtf,.epub,.html,.htm,.txt,.md,.srt,.vtt,.zip,image/*">
+    <p class="kinds">PDF · Word · PowerPoint · Excel · صور وصفحات ممسوحة · نصوص. يمكنك أيضاً سحبها هنا أو لصق صورة.</p>
+  </div>
+  <figure class="turn" aria-label="مثال: نص مكسور عند النسخ، والنص نفسه بعد القراءة">
+    <p class="broken" aria-hidden="true">ﺔﻳﻮﻨﺳ ةزﺎﺟإ ﻒﻇﻮﳌا ﻖﺤﺘﺴﻳ<br>ﺎًﻣﻮﻳ 03 ﺎﻬﺗﺪﻣ</p>
+    <p class="fixed">يستحق الموظف إجازة سنوية مدتها 30 يومًا</p>
+    <figcaption>فوق: ما تعطيك إياه نسخة عادية من بعض الملفات. تحت: النص نفسه بعد القراءة.</figcaption>
+  </figure>
+</section>
+
+<main id="work">
+  <section class="files" aria-labelledby="files-title">
+    <div class="line"><h2 id="files-title">الملفات</h2>
+      <details class="options"><summary>خيارات القراءة</summary><div>
+        <label>الصور والصفحات الممسوحة <select id="ocr"><option value="auto">اقرأها عند الحاجة</option><option value="always">اقرأ كل صفحة كصورة</option><option value="never">لا تقرأها</option></select></label>
+        <label>صفحات محددة من ملفات PDF <input id="range" inputmode="text" autocomplete="off" placeholder="مثال: 1-20، 35"></label>
+      </div></details>
+    </div>
+    <ul id="list" aria-live="polite"></ul>
+  </section>
+
+  <nav class="tabs" role="tablist"><button role="tab" id="tab-ask" aria-controls="ask" aria-selected="true">اسأل</button><button role="tab" id="tab-text" aria-controls="text" aria-selected="false">النص</button></nav>
+
+  <div class="panes">
+    <section class="ask" id="ask" aria-labelledby="ask-title">
+      <h2 id="ask-title">اسأل عن الملفات</h2>
+      <form id="form"><input id="question" autocomplete="off" enterkeyhint="search" placeholder="مثال: كم مهلة الإشعار؟" aria-label="سؤالك"><button class="main">ابحث</button></form>
+      <div class="sizes" role="radiogroup" aria-label="كمية المقاطع">
+        <label><input type="radio" name="size" id="size-1" value="1000"><span>مختصر</span></label>
+        <label><input type="radio" name="size" id="size-2" value="2500" checked><span>متوسط</span></label>
+        <label><input type="radio" name="size" id="size-3" value="6000"><span>واسع</span></label>
+      </div>
+      <p id="advice" class="advice" hidden></p>
+      <ol id="hits"></ol>
+      <div class="send" id="send" hidden><button class="main" id="copy-ask">انسخ السؤال مع المقاطع</button><p id="cost"></p></div>
+    </section>
+
+    <section class="text" id="text" aria-labelledby="text-title">
+      <h2 id="text-title">النص</h2>
+      <div class="tools">
+        <button class="main" id="copy-all">انسخ النص كاملاً</button>
+        <button id="save" hidden>احفظه ملفاً</button>
+        <button id="cut">قسّمه أجزاء</button>
+      </div>
+      <div class="ticks"><label><input type="checkbox" id="marks" checked> أرقام الصفحات</label><label><input type="checkbox" id="tashkeel" checked> التشكيل</label></div>
+      <div id="parts" class="parts" hidden></div>
+      <p id="total" class="advice"></p>
+      <div id="pages"></div>
+    </section>
+  </div>
+</main>
+
+<section class="limits">
+  <h2>ما الذي يقرؤه، وأين يخطئ</h2>
+  <div>
+    <p><b>النص الرقمي</b> يخرج كما في الملف: ترتيب الكلمات، التشكيل، الأقواس، الجداول، خيارات الأسئلة، والترقيم التلقائي في وورد الذي تُسقطه أدوات كثيرة.</p>
+    <p><b>الصفحات الممسوحة والصور</b> يقرؤها بالتعرف الضوئي، وهذا يخطئ أحياناً في الحروف والأرقام. كل صفحة قُرئت هكذا معلّمة، وبجانبها الصفحة الأصلية للمقارنة.</p>
+    <p><b>لا يقرأ</b> خط اليد، ولا يشرح الرسوم؛ يكتب مكانها «صورة». إن كان سؤالك عن رسمة فأرسل صورتها هي للذكاء الاصطناعي.</p>
+    <p><b>التوكن</b> هو ما يحسبه الذكاء الاصطناعي من استهلاكك. العدد هنا تقدير قريب، ويختلف من مساعد لآخر.</p>
+  </div>
+</section>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="web/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+{
+  "name": "naqi-reader",
+  "version": "1.0.1",
+  "description": "Clean text for AI assistants from PDF, Word, PowerPoint, Excel, scans and photos, Arabic first. Runs in the browser or on the command line; nothing is uploaded.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://qassim-eng-guide.github.io/naqi/",
+  "repository": "github:Qassim-Eng-Guide/naqi",
+  "bugs": "https://github.com/Qassim-Eng-Guide/naqi/issues",
+  "bin": {
+    "naqi": "bin/naqi.mjs"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./node": "./src/env-node.js",
+    "./browser": "./src/env-browser.js",
+    "./search": "./src/search.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "vendor",
+    "models",
+    "THIRD_PARTY.md"
+  ],
+  "engines": {
+    "node": ">=20.16"
+  },
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "vendor": "node tools/vendor.mjs"
+  },
+  "keywords": [
+    "arabic",
+    "pdf",
+    "docx",
+    "pptx",
+    "xlsx",
+    "ocr",
+    "markdown",
+    "rtl",
+    "llm",
+    "mcp"
+  ],
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "tesseract.js": "7.0.0"
+  },
+  "devDependencies": {
+    "bidi-js": "1.1.0",
+    "esbuild": "0.28.2",
+    "fflate": "0.8.4",
+    "pdfjs-dist": "6.5.438",
+    "playwright": "^1.66.1"
+  }
+}
