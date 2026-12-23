@@ -4,9 +4,9 @@
   "description": "Clean text for AI assistants from PDF, Word, PowerPoint, Excel, scans and photos, Arabic first. Runs in the browser or on the command line; nothing is uploaded.",
   "type": "module",
   "license": "MIT",
-  "homepage": "https://qassim-eng-guide.github.io/naqi/",
-  "repository": "github:Qassim-Eng-Guide/naqi",
-  "bugs": "https://github.com/Qassim-Eng-Guide/naqi/issues",
+  "homepage": "https://mansouer-dev.github.io/naqi/",
+  "repository": "github:mansouer-dev/naqi",
+  "bugs": "https://github.com/mansouer-dev/naqi/issues",
   "bin": {
     "naqi": "bin/naqi.mjs"
   },

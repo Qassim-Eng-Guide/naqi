@@ -324,6 +324,12 @@ addEventListener("dragleave", (e) => { if (!e.relatedTarget) $("pick").classList
 addEventListener("drop", (e) => { e.preventDefault(); $("pick").classList.remove("over"); add(e.dataTransfer.files); });
 addEventListener("paste", (e) => { if (e.clipboardData?.files.length) { e.preventDefault(); add(e.clipboardData.files); } });
 
+// Passing the tool on: the phone's own share sheet, or the address to paste.
+$("pass").onclick = async () => {
+  const url = "https://mansouer-dev.github.io/naqi/", text = "حوّل ملفات PDF ووورد وبوربوينت والصور إلى نص عربي نظيف للذكاء الاصطناعي، داخل جهازك وبدون رفع.";
+  try { if (navigator.maxTouchPoints > 0 && navigator.share) return await navigator.share({ title: "نقي", text, url }); await navigator.clipboard.writeText(`${text}\n${url}`); say("نُسخ الرابط، ألصقه حيث تريد"); } catch (error) { if (error.name !== "AbortError") say(url); }
+};
+
 const tabs = { ask: $("tab-ask"), text: $("tab-text") };
 function tab(name) { for (const k in tabs) { tabs[k].setAttribute("aria-selected", k === name); $(k).classList.toggle("on", k === name); } }
 tabs.ask.onclick = () => tab("ask");

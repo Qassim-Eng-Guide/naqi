@@ -120,5 +120,9 @@ th{background:var(--zone);font-weight:600}
 .limits{background:var(--ink);color:var(--bg);padding:clamp(28px,4vw,56px) max(5vw,16px)}
 .limits>div{display:grid;gap:18px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:16px;max-width:1240px}
 .limits b{color:var(--field)}
+.back{padding-top:0}.back>p{margin-top:10px}
+.back .ways{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.ways>*{display:inline-flex;align-items:center;min-height:48px;padding:8px 18px;border:2px solid var(--bg);border-radius:4px;font-weight:600;color:inherit;text-decoration:none}
+@media(max-width:600px){.back .ways{display:grid}.ways>*{justify-content:center}}
 #toast{position:fixed;inset-inline:16px;bottom:18px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--field);color:#111;font-weight:600;padding:12px 20px;border-radius:4px;opacity:0;pointer-events:none;transition:opacity .15s;z-index:5}
 #toast.on{opacity:1}

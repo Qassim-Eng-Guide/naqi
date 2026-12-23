@@ -4,7 +4,7 @@ Turns your files into clean text for AI assistants, Arabic first: PDF, Word, Pow
 
 Everything runs on your device. No file and no text is uploaded.
 
-**Try it:** https://qassim-eng-guide.github.io/naqi/
+**Try it:** https://mansouer-dev.github.io/naqi/
 
 [العربية](README.md)
 
@@ -40,11 +40,11 @@ The mean of 12 questions, counted with GPT's tokenizer; the passages held the an
 
 ## Command line
 
-Needs [Node](https://nodejs.org) 20.16 or later and [Git](https://git-scm.com). Without Git, write `https://github.com/Qassim-Eng-Guide/naqi/archive/refs/heads/main.tar.gz` in place of `github:Qassim-Eng-Guide/naqi`.
+Needs [Node](https://nodejs.org) 20.16 or later and [Git](https://git-scm.com). Without Git, write `https://github.com/mansouer-dev/naqi/archive/refs/heads/main.tar.gz` in place of `github:mansouer-dev/naqi`.
 
 ```bash
-npx github:Qassim-Eng-Guide/naqi file.pdf -o file.md
-npx github:Qassim-Eng-Guide/naqi ask file.pdf "What is the notice period?" --prompt
+npx github:mansouer-dev/naqi file.pdf -o file.md
+npx github:mansouer-dev/naqi ask file.pdf "What is the notice period?" --prompt
 ```
 
 ## With any assistant
@@ -56,7 +56,7 @@ npx github:Qassim-Eng-Guide/naqi ask file.pdf "What is the notice period?" --pro
 ```json
 {
   "mcpServers": {
-    "naqi": { "command": "npx", "args": ["-y", "github:Qassim-Eng-Guide/naqi", "mcp", "/path/to/folder"] }
+    "naqi": { "command": "npx", "args": ["-y", "github:mansouer-dev/naqi", "mcp", "/path/to/folder"] }
   }
 }
 ```
@@ -66,7 +66,7 @@ For Codex, in `~/.codex/config.toml`:
 ```toml
 [mcp_servers.naqi]
 command = "npx"
-args = ["-y", "github:Qassim-Eng-Guide/naqi", "mcp", "/path/to/folder"]
+args = ["-y", "github:mansouer-dev/naqi", "mcp", "/path/to/folder"]
 ```
 
 - On Windows write the path with forward slashes: `C:/Users/name/Documents`. If your program does not find `npx`, use `cmd` as the command and start the arguments with `"/c", "npx"`.
@@ -127,6 +127,12 @@ node tools/pack.mjs hosted   # a copy of the page for hosts that refuse some fil
 
 The engine in `src/` is plain JavaScript with no build step; the page is in `web/`.
 
+## Support
+
+Free, with no ads. If it helped you, pass the link on, star this repository, or follow Mansour on X: [@mansouer_](https://x.com/mansouer_).
+
 ## Licence
+
+© 2026 Mansour.
 
 Code: [MIT](LICENSE). Bundled libraries, models and fonts keep their own licences: [THIRD_PARTY.md](THIRD_PARTY.md).

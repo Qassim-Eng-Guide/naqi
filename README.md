@@ -4,7 +4,7 @@
 
 كل القراءة داخل جهازك، ولا يُرفع ملف ولا نص إلى أي مكان.
 
-**جرّبه من الجوال أو الكمبيوتر:** https://qassim-eng-guide.github.io/naqi/
+**جرّبه من الجوال أو الكمبيوتر:** https://mansouer-dev.github.io/naqi/
 
 [English](README.en.md)
 
@@ -40,11 +40,11 @@
 
 ## من سطر الأوامر
 
-يحتاج [Node](https://nodejs.org) ‏20.16 أو أحدث، و[Git](https://git-scm.com). وإن لم يكن عندك Git فضع بدل `github:Qassim-Eng-Guide/naqi` هذا الرابط: `https://github.com/Qassim-Eng-Guide/naqi/archive/refs/heads/main.tar.gz`
+يحتاج [Node](https://nodejs.org) ‏20.16 أو أحدث، و[Git](https://git-scm.com). وإن لم يكن عندك Git فضع بدل `github:mansouer-dev/naqi` هذا الرابط: `https://github.com/mansouer-dev/naqi/archive/refs/heads/main.tar.gz`
 
 ```bash
-npx github:Qassim-Eng-Guide/naqi file.pdf -o file.md
-npx github:Qassim-Eng-Guide/naqi ask file.pdf "كم مهلة الإشعار؟" --prompt
+npx github:mansouer-dev/naqi file.pdf -o file.md
+npx github:mansouer-dev/naqi ask file.pdf "كم مهلة الإشعار؟" --prompt
 ```
 
 `--prompt` يضيف تعليمات للمساعد، فتلصق الناتج مباشرة. بقية الخيارات في `--help`.
@@ -58,7 +58,7 @@ npx github:Qassim-Eng-Guide/naqi ask file.pdf "كم مهلة الإشعار؟" -
 ```json
 {
   "mcpServers": {
-    "naqi": { "command": "npx", "args": ["-y", "github:Qassim-Eng-Guide/naqi", "mcp", "/path/to/folder"] }
+    "naqi": { "command": "npx", "args": ["-y", "github:mansouer-dev/naqi", "mcp", "/path/to/folder"] }
   }
 }
 ```
@@ -68,7 +68,7 @@ npx github:Qassim-Eng-Guide/naqi ask file.pdf "كم مهلة الإشعار؟" -
 ```toml
 [mcp_servers.naqi]
 command = "npx"
-args = ["-y", "github:Qassim-Eng-Guide/naqi", "mcp", "/path/to/folder"]
+args = ["-y", "github:mansouer-dev/naqi", "mcp", "/path/to/folder"]
 ```
 
 - في ويندوز اكتب المسار بشرطة مائلة عادية: `C:/Users/name/Documents`. وإن لم يجد برنامجك `npx` فاجعل `command` هو `cmd`، وابدأ `args` بـ ‏`"/c", "npx"`.
@@ -116,6 +116,12 @@ node tools/pack.mjs hosted   # نسخة من الصفحة لمواقع لا تق
 
 المحرك في `src/` ملفات JavaScript عادية دون خطوة بناء، والصفحة في `web/`. إن وجدت ملفاً يُقرأ خطأ فافتح Issue وأرفق صفحة منه لا تحتوي بيانات خاصة.
 
+## ادعم الأداة
+
+مجانية وبدون إعلانات. إن أفادتك فأرسل رابطها لمن يحتاجها، أو ضع لها نجمة هنا، أو تابع منصور في X: ‏[@mansouer_](https://x.com/mansouer_).
+
 ## الرخصة
+
+© 2026 منصور.
 
 الشيفرة برخصة [MIT](LICENSE). المكتبات والنماذج والخطوط المرفقة لها رخصها في [THIRD_PARTY.md](THIRD_PARTY.md).
